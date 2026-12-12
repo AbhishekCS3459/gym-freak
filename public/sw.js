@@ -12,6 +12,7 @@ const APP_SHELL_URLS = [
   '/favicon.svg',
 ];
 
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
