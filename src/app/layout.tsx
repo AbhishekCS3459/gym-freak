@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: 'NATIONAL GYM GOMIA — Your Stronger Self Starts Here',
     description:
       'More than a gym. Build discipline, push limits, and track your attendance & diet at National Gym Gomia, Jharkhand.',
-    images: [{ url: '/images/hero-strength.jpg' }],
+    images: [{ url: '/images/hero-gomia.jpg' }],
   },
   icons: {
     icon: [

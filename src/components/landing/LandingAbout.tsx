@@ -40,20 +40,20 @@ export function LandingAbout() {
           >
             <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101310]">
               <img
-                src="/images/about-gym.jpg"
-                alt="Strength racks and training floor at National Gym Gomia"
+                src="/images/athlete-barbell-yellow.jpg"
+                alt="National Gym Gomia athlete lifting yellow 15kg Challenge barbell plates"
                 loading="lazy"
-                className="aspect-[3/4] w-full object-cover brightness-[1.1] contrast-[1.04] transition duration-700 hover:scale-[1.03]"
+                className="aspect-[3/4] w-full object-cover object-top brightness-[1.06] contrast-[1.04] transition duration-700 hover:scale-[1.03]"
               />
             </div>
 
             {/* Supporting Detail Photograph */}
             <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.12] bg-[#151A17] shadow-2xl sm:absolute sm:-right-6 sm:-bottom-8 sm:mt-0 sm:w-64">
               <img
-                src="/images/about-discipline.jpg"
-                alt="Chalked hands gripping a steel barbell"
+                src="/images/athlete-latpulldown.jpg"
+                alt="Wide-grip lat pulldown session at National Gym Gomia"
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full object-cover object-top"
               />
               <div className="border-t border-white/[0.08] bg-[#101310] px-4 py-2.5">
                 <p className="text-[10px] font-semibold tracking-[0.16em] text-[#D6FF27] uppercase">

@@ -153,10 +153,10 @@ export function LandingMembershipAndStory({
               className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#151A17] lg:col-span-5"
             >
               <img
-                src="/images/training-muscle.jpg"
-                alt="Focused strength training at National Gym Gomia"
+                src="/images/athlete-biceps.jpg"
+                alt="National Gym Gomia athlete flexing under the gym ceiling lights"
                 loading="lazy"
-                className="aspect-[3/4] w-full object-cover"
+                className="aspect-[3/4] w-full object-cover object-top"
               />
             </motion.div>
           </div>

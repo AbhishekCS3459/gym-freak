@@ -33,17 +33,17 @@ export function LandingHero({ onJoinGym, onExploreGym }: LandingHeroProps) {
         className="pointer-events-none absolute inset-0 z-0"
       >
         <motion.img
-          src="/images/hero-strength.jpg"
-          alt="Athlete preparing to lift a barbell at National Gym Gomia"
+          src="/images/hero-gomia.jpg"
+          alt="National Gym Gomia athlete lifting barbell on the main floor"
           fetchPriority="high"
           initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full w-full object-cover object-center brightness-[1.24] contrast-[1.08]"
+          className="h-full w-full object-cover object-[75%_18%] brightness-[1.06] contrast-[1.05] sm:object-center"
         />
         {/* Vivid Midnight-Slate Editorial Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0e131a] via-[#0e131a]/20 to-[#0e131a]/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0e131a]/88 via-[#0e131a]/38 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0e131a] via-[#0e131a]/30 to-[#0e131a]/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0e131a]/94 via-[#0e131a]/55 to-transparent" />
         <div
           className="absolute inset-0"
           style={{

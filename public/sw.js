@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ng-gomia-v2';
+const CACHE_VERSION = 'ng-gomia-v4';
 const APP_SHELL_URLS = [
   '/',
   '/app',

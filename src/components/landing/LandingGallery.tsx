@@ -6,40 +6,46 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 
 const GALLERY_ITEMS = [
   {
-    src: '/images/hero-strength.jpg',
-    alt: 'Barbell deadlift preparation on the strength floor',
-    label: 'Strength Floor',
+    src: '/images/gomia-montage.jpg',
+    alt: 'National Gym Gomia training montage across strength and cable stations',
+    label: 'Gomia Training Montage',
     aspect: 'aspect-[16/10] md:col-span-2',
+    pos: 'object-center',
   },
   {
-    src: '/images/about-gym.jpg',
-    alt: 'Power racks and calibrated plates',
-    label: 'Squat & Rack Bay',
+    src: '/images/athlete-barbell-yellow.jpg',
+    alt: 'National Gym Gomia athlete lifting yellow 15kg Challenge barbell plates',
+    label: 'Barbell & Machines',
     aspect: 'aspect-[3/4]',
+    pos: 'object-top',
   },
   {
-    src: '/images/facility-weights.jpg',
-    alt: 'Free weights dumbbell line and benches',
-    label: 'Free Weights',
-    aspect: 'aspect-[16/10]',
-  },
-  {
-    src: '/images/about-discipline.jpg',
-    alt: 'Chalked grip on a steel barbell',
-    label: 'Heavy Iron',
-    aspect: 'aspect-[4/3]',
-  },
-  {
-    src: '/images/training-conditioning.jpg',
-    alt: 'Battle ropes conditioning session',
-    label: 'Conditioning Turf',
+    src: '/images/athlete-latpulldown.jpg',
+    alt: 'Wide-grip lat pulldown workout at National Gym Gomia',
+    label: 'Back & Pulldown Bay',
     aspect: 'aspect-[3/4]',
+    pos: 'object-top',
   },
   {
-    src: '/images/facility-cardio.jpg',
-    alt: 'Curved treadmills and rowing machines',
-    label: 'Cardio Line',
+    src: '/images/athlete-cables.jpg',
+    alt: 'Cable crossover chest fly session at National Gym Gomia',
+    label: 'Cable Crossover',
+    aspect: 'aspect-[3/4]',
+    pos: 'object-top',
+  },
+  {
+    src: '/images/athlete-biceps.jpg',
+    alt: 'National Gym Gomia athlete under hexagon ceiling lights',
+    label: 'Gomia Floor',
+    aspect: 'aspect-[3/4]',
+    pos: 'object-top',
+  },
+  {
+    src: '/images/hero-gomia.jpg',
+    alt: 'National Gym Gomia athlete deadlifting a loaded barbell',
+    label: 'Strength Floor • Deadlift',
     aspect: 'aspect-[16/10] md:col-span-2',
+    pos: 'object-center',
   },
 ] as const;
 
@@ -80,8 +86,9 @@ export function LandingGallery() {
               BUILT TO FOCUS.
             </h2>
           </div>
-          <p className="max-w-xs text-xs text-[#747D73]">
-            Representative training gallery. Tap any frame to inspect full screen.
+          <p className="max-w-xs text-xs text-[#94A3B8]">
+            Real training moments inside National Gym Gomia. Tap any frame to
+            inspect full screen.
           </p>
         </div>
 
@@ -102,14 +109,14 @@ export function LandingGallery() {
                 src={item.src}
                 alt={item.alt}
                 loading="lazy"
-                className="h-full w-full object-cover brightness-[1.1] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-105"
+                className={`h-full w-full object-cover ${item.pos} brightness-[1.08] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-105`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080A0A]/85 via-transparent to-transparent opacity-80 transition group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0e131a]/88 via-transparent to-transparent opacity-85 transition group-hover:opacity-100" />
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
                 <span className="font-display text-sm font-semibold text-[#F5F7F2]">
                   {item.label}
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#080A0A]/70 text-[#F5F7F2] opacity-80 transition group-hover:border-[#D6FF27] group-hover:text-[#D6FF27] group-hover:opacity-100">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#0e131a]/75 text-[#F5F7F2] opacity-80 transition group-hover:border-[#D6FF27] group-hover:text-[#D6FF27] group-hover:opacity-100">
                   <Expand className="h-3.5 w-3.5" />
                 </span>
               </div>

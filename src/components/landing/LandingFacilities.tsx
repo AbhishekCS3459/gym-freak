@@ -12,28 +12,32 @@ const FACILITY_ZONES = [
     name: 'Strength Training',
     description:
       'Dedicated floor space structured for compound lifts, progressive overload, and daily strength work.',
-    image: '/images/hero-strength.jpg',
+    image: '/images/hero-gomia.jpg',
+    positionClass: 'object-top',
     spanClass: 'lg:col-span-7',
   },
   {
     name: 'Free Weights',
     description:
       'Dumbbell racks, benches, and plate-loaded stations arranged for focused hypertrophy sessions.',
-    image: '/images/facility-weights.jpg',
+    image: '/images/athlete-barbell-yellow.jpg',
+    positionClass: 'object-top',
     spanClass: 'lg:col-span-5',
   },
   {
-    name: 'Cardio Zone',
+    name: 'Back & Machine Zone',
     description:
-      'Endurance and cardiovascular conditioning area designed to build stamina and work capacity.',
-    image: '/images/facility-cardio.jpg',
+      'Plate-loaded and cable pull stations engineered for progressive upper-body strength and control.',
+    image: '/images/athlete-latpulldown.jpg',
+    positionClass: 'object-top',
     spanClass: 'lg:col-span-5',
   },
   {
-    name: 'Functional & Workout Spaces',
+    name: 'Full Floor Montage',
     description:
-      'Open training turf and conditioning zones for core work, mobility, and athletic circuits.',
-    image: '/images/training-conditioning.jpg',
+      'Barbells, cables, machines, and focused training zones built for daily consistency and results.',
+    image: '/images/gomia-montage.jpg',
+    positionClass: 'object-center',
     spanClass: 'lg:col-span-7',
   },
 ] as const;
@@ -83,7 +87,7 @@ export function LandingFacilities({ onEnquireFacility }: LandingFacilitiesProps)
                   src={zone.image}
                   alt={zone.name}
                   loading="lazy"
-                  className="h-full w-full object-cover brightness-[1.12] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-105"
+                  className={`h-full w-full object-cover ${zone.positionClass} brightness-[1.12] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-105`}
                 />
               </div>
 

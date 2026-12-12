@@ -11,19 +11,19 @@ const TRAINING_CATEGORIES = [
   {
     title: 'Strength & Muscle Building',
     copy: 'Structured compound lifts and progressive resistance work designed to build real strength and lean muscle mass.',
-    image: '/images/training-muscle.jpg',
+    image: '/images/athlete-cables.jpg',
     cta: 'Start Strength Training',
   },
   {
     title: 'General Fitness',
     copy: 'Balanced training routines to improve daily energy, stamina, posture, and overall athletic capability.',
-    image: '/images/about-gym.jpg',
+    image: '/images/athlete-latpulldown.jpg',
     cta: 'Explore General Fitness',
   },
   {
     title: 'Weight Management',
     copy: 'Consistent conditioning paired with our in-app calorie and Indian meal tracker for sustainable body recomposition.',
-    image: '/images/training-conditioning.jpg',
+    image: '/images/athlete-biceps.jpg',
     cta: 'Enquire for Weight Goals',
   },
 ] as const;
@@ -89,7 +89,7 @@ export function LandingTrainingAndWhy({
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="h-full w-full object-cover brightness-[1.1] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="h-full w-full object-cover object-top brightness-[1.08] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
 

@@ -113,10 +113,10 @@ export function LandingLocationAndFooter({
               <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#151A17]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#080A0A]">
                   <img
-                    src="/images/facility-weights.jpg"
-                    alt="National Gym Gomia floor in Gomia, Jharkhand"
+                    src="/images/gomia-montage.jpg"
+                    alt="National Gym Gomia training montage in Gomia, Jharkhand"
                     loading="lazy"
-                    className="h-full w-full object-cover opacity-75"
+                    className="h-full w-full object-cover opacity-85"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080A0A] via-[#080A0A]/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
@@ -149,12 +149,12 @@ export function LandingLocationAndFooter({
       <section className="relative overflow-hidden border-t border-slate-400/15 bg-[#0e131a] py-24 sm:py-32">
         <div className="pointer-events-none absolute inset-0">
           <img
-            src="/images/cta-athlete.jpg"
-            alt="Focused athlete at National Gym Gomia"
+            src="/images/gomia-montage.jpg"
+            alt="National Gym Gomia athletes training montage"
             loading="lazy"
-            className="h-full w-full object-cover opacity-80 brightness-[1.18] contrast-[1.08]"
+            className="h-full w-full object-cover opacity-55 brightness-[1.05] contrast-[1.06]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e131a] via-[#0e131a]/45 to-[#0e131a]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0e131a] via-[#0e131a]/60 to-[#0e131a]/75" />
         </div>
 
         <motion.div
