@@ -113,9 +113,7 @@ export function MemberAttendance() {
 
   const [selectedArea, setSelectedArea] = useState<GymArea>('Strength Floor');
   const [flowOverride, setFlowOverride] = useState<'locating' | 'gps_error' | null>(null);
-  const [isOnline, setIsOnline] = useState(
-    typeof navigator !== 'undefined' ? navigator.onLine : true
-  );
+  const [isOnline, setIsOnline] = useState(true);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   // Calendar month navigation
@@ -129,6 +127,7 @@ export function MemberAttendance() {
   const [historyMonthFilter, setHistoryMonthFilter] = useState<string>('all');
 
   useEffect(() => {
+    setIsOnline(navigator.onLine);
     const onOn = () => setIsOnline(true);
     const onOff = () => setIsOnline(false);
     window.addEventListener('online', onOn);

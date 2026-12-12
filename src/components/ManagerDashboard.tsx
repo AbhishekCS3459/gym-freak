@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  BarChart3,
   CheckCircle2,
   Download,
   Inbox,
@@ -11,6 +12,8 @@ import {
   Plus,
   RefreshCw,
   Search,
+  ShieldCheck,
+  Sparkles,
   Trash2,
   UserPlus,
   Users,
@@ -20,13 +23,16 @@ import {
 import { useGym } from '../context/GymContext';
 import { addDays, getBaselineFootfall } from '../data/seedData';
 import type { PwaInstallState } from '../hooks/usePwaInstall';
-import type { ManagerFilter, Member } from '../types/gym';
+import type { ManagerFilter, ManagerSectionView, Member } from '../types/gym';
 import {
   getInitials,
   getMemberStatus,
   isCheckedInToday,
 } from '../utils/memberUtils';
 import { PwaInstallBanner } from './PwaInstallBanner';
+import { ManagerAnalyticsTab } from './manager/ManagerAnalyticsTab';
+import { ManagerDietPlanner } from './manager/ManagerDietPlanner';
+import { ManagerSolutionsTab } from './manager/ManagerSolutionsTab';
 
 interface ManagerDashboardProps {
   pwa: PwaInstallState;
@@ -43,6 +49,9 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
   const {
     members,
     enquiries,
+    staff,
+    transactions,
+    monthlyOverhead,
     todayIso,
     setMode,
     signOut,
@@ -57,7 +66,8 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
     showToast,
   } = useGym();
 
-  const [sectionView, setSectionView] = useState<'members' | 'enquiries'>('members');
+  const [sectionView, setSectionView] = useState<ManagerSectionView>('members');
+  const [dietFocusMemberId, setDietFocusMemberId] = useState<string | undefined>(undefined);
   const [filter, setFilter] = useState<ManagerFilter>('all');
   const [search, setSearch] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
@@ -127,6 +137,17 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
       );
     });
   }, [members, todayIso, filter, search]);
+
+  const openDietStudioForMember = (memberId: string) => {
+    setDietFocusMemberId(memberId);
+    setSectionView('diet');
+  };
+
+  const quickNetProfit = useMemo(() => {
+    const gross = transactions.reduce((s, t) => s + t.amount, 0);
+    const payroll = staff.reduce((s, st) => s + st.monthlySalary, 0);
+    return gross - payroll - monthlyOverhead;
+  }, [transactions, staff, monthlyOverhead]);
 
   const handleWhatsAppRemind = (member: Member) => {
     const st = getMemberStatus(member, todayIso);
@@ -386,10 +407,10 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
           </div>
         </section>
 
-        {/* Roster / Enquiries Switcher + Panel */}
+        {/* Manager Workspace Switcher + Panel */}
         <section className="surface-card mt-5 rounded-xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setSectionView('members')}
@@ -404,6 +425,51 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
               </button>
               <button
                 type="button"
+                onClick={() => setSectionView('analytics')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  sectionView === 'analytics'
+                    ? 'bg-[#d7f54a] text-[#080a0a]'
+                    : 'text-slate-300 hover:bg-white/5'
+                }`}
+              >
+                <BarChart3 className="h-3.5 w-3.5" />
+                Earnings &amp; Profit
+                <span
+                  className={`tabular-nums rounded px-1.5 py-0.5 text-[10px] font-extrabold ${
+                    sectionView === 'analytics'
+                      ? 'bg-[#080a0a]/15 text-[#080a0a]'
+                      : 'bg-emerald-500/15 text-emerald-300'
+                  }`}
+                >
+                  ₹{Math.round(quickNetProfit / 1000)}k
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSectionView('diet')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  sectionView === 'diet'
+                    ? 'bg-[#d7f54a] text-[#080a0a]'
+                    : 'text-slate-300 hover:bg-white/5'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Diet Studio
+              </button>
+              <button
+                type="button"
+                onClick={() => setSectionView('solutions')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  sectionView === 'solutions'
+                    ? 'bg-[#d7f54a] text-[#080a0a]'
+                    : 'text-slate-300 hover:bg-white/5'
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Promises &amp; App
+              </button>
+              <button
+                type="button"
                 onClick={() => setSectionView('enquiries')}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   sectionView === 'enquiries'
@@ -412,12 +478,18 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
                 }`}
               >
                 <Inbox className="h-3.5 w-3.5" />
-                Website Enquiries ({enquiries.length})
+                Enquiries ({enquiries.length})
               </button>
             </div>
           </div>
 
-          {sectionView === 'enquiries' ? (
+          {sectionView === 'analytics' ? (
+            <ManagerAnalyticsTab />
+          ) : sectionView === 'diet' ? (
+            <ManagerDietPlanner initialMemberId={dietFocusMemberId} />
+          ) : sectionView === 'solutions' ? (
+            <ManagerSolutionsTab onNavigateTab={setSectionView} />
+          ) : sectionView === 'enquiries' ? (
             <div className="divide-y divide-white/10">
               {enquiries.length === 0 ? (
                 <div className="px-4 py-10 text-center text-xs text-slate-400">
@@ -631,6 +703,14 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
                                 )}
                                 <button
                                   type="button"
+                                  onClick={() => openDietStudioForMember(m.id)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#d7f54a]/25 bg-[#d7f54a]/8 px-2.5 py-1 text-[11px] font-semibold text-[#d7f54a] transition hover:bg-[#d7f54a]/18"
+                                >
+                                  <Sparkles className="h-3 w-3" />
+                                  Diet
+                                </button>
+                                <button
+                                  type="button"
                                   onClick={() => handleWhatsAppRemind(m)}
                                   className="rounded-lg border border-white/15 bg-[#1b2430] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-emerald-500/40 hover:text-emerald-300"
                                 >
@@ -738,6 +818,14 @@ export function ManagerDashboard({ pwa }: ManagerDashboardProps) {
                             }`}
                           >
                             Settle Due
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openDietStudioForMember(m.id)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#d7f54a]/30 bg-[#d7f54a]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#d7f54a]"
+                          >
+                            <Sparkles className="h-3 w-3" />
+                            Plan Diet
                           </button>
                           <button
                             type="button"

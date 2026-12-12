@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ng-gomia-v4';
+const CACHE_VERSION = 'ng-gomia-v5';
 const APP_SHELL_URLS = [
   '/',
   '/app',
@@ -49,6 +49,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never serve stale cached dev chunks or pages on localhost
+  if (
+    self.location.hostname === 'localhost' ||
+    self.location.hostname === '127.0.0.1'
+  ) {
+    return;
+  }
 
   // Navigation requests: Network-first with offline cache fallback
   if (request.mode === 'navigate') {

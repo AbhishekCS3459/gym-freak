@@ -7,6 +7,7 @@ import { usePwaInstall } from '../../hooks/usePwaInstall';
 import { BrandHeader } from '../../components/BrandHeader';
 import { BottomNav } from '../../components/BottomNav';
 import { PwaInstallBanner } from '../../components/PwaInstallBanner';
+import { DumbbellLoader } from '../../components/DumbbellLoader';
 import type { MemberTab } from '../../types/gym';
 
 const MemberHome = lazy(() =>
@@ -32,13 +33,7 @@ const MemberQrPassModal = lazy(() =>
 );
 
 function ViewFallback() {
-  return (
-    <div className="mx-auto max-w-6xl space-y-4 px-4 pt-6 sm:px-6">
-      <div className="h-8 w-44 animate-pulse rounded-xl bg-white/[0.06]" />
-      <div className="h-44 w-full animate-pulse rounded-2xl bg-white/[0.04]" />
-      <div className="h-32 w-full animate-pulse rounded-2xl bg-white/[0.04]" />
-    </div>
-  );
+  return <DumbbellLoader variant="inline" statusLabel="LOADING WORKOUT VIEW" />;
 }
 
 function MemberAppContent() {

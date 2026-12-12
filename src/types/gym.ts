@@ -2,6 +2,12 @@ export type MemberTab = 'home' | 'attendance' | 'diet' | 'profile';
 export type AppMode = 'landing' | 'member' | 'manager' | 'auth';
 export type DietGoal = 'Lean Muscle' | 'Fat Loss' | 'Maintenance';
 export type ManagerFilter = 'all' | 'checked_in' | 'due_pending' | 'expiring_soon';
+export type ManagerSectionView =
+  | 'members'
+  | 'analytics'
+  | 'diet'
+  | 'solutions'
+  | 'enquiries';
 
 export type CheckInMethod = 'gps' | 'qr' | 'manual' | 'offline';
 export type GymArea =
@@ -58,6 +64,7 @@ export interface Member {
   weightKg: number;
   heightCm: number;
   dietGoal: DietGoal;
+  assignedDietPlan?: AssignedDietPlan;
   checkedMealsByDate: Record<string, string[]>;
   customMealsByDate?: Record<string, MealItem[]>;
   waterByDate?: Record<string, number>;
@@ -78,6 +85,39 @@ export interface DietPlan {
   carbsTarget: number;
   fatsTarget: number;
   meals: MealItem[];
+}
+
+export interface AssignedDietPlan extends DietPlan {
+  waterTarget: number;
+  coachNote?: string;
+  updatedAt: string;
+}
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  role: string;
+  monthlySalary: number;
+  paidThisMonth: boolean;
+}
+
+export interface RevenueTransaction {
+  id: string;
+  date: string; // YYYY-MM-DD
+  title: string;
+  category: 'Membership' | 'Supplements' | 'PT & Add-ons';
+  method: 'UPI' | 'Cash';
+  amount: number;
+  memberName?: string;
+}
+
+export interface SupplementProduct {
+  id: string;
+  name: string;
+  brand: string;
+  price: number;
+  stock: number;
+  soldThisMonth: number;
 }
 
 export interface WorkoutExercise {

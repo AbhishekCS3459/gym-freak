@@ -13,12 +13,17 @@ import { useRouter } from 'next/navigation';
 import {
   addDays,
   buildSeedMembers,
+  buildSeedTransactions,
+  DEFAULT_MONTHLY_OVERHEAD,
   DIET_PLANS,
   formatTimeNow,
   getTodayIso,
+  SEED_PRODUCTS,
+  SEED_STAFF_MEMBERS,
 } from '../data/seedData';
 import type {
   AppMode,
+  AssignedDietPlan,
   CheckInMethod,
   DietGoal,
   EnquiryRecord,
@@ -26,6 +31,9 @@ import type {
   MealItem,
   Member,
   MemberTab,
+  RevenueTransaction,
+  StaffMember,
+  SupplementProduct,
 } from '../types/gym';
 import { isCheckedInToday } from '../utils/memberUtils';
 
@@ -45,6 +53,10 @@ export interface NewMemberInput {
 interface PersistedState {
   members: Member[];
   enquiries: EnquiryRecord[];
+  staff: StaffMember[];
+  transactions: RevenueTransaction[];
+  products: SupplementProduct[];
+  monthlyOverhead: number;
   activeMemberId: string;
   mode: AppMode;
 }
@@ -53,6 +65,10 @@ interface GymContextValue {
   todayIso: string;
   members: Member[];
   enquiries: EnquiryRecord[];
+  staff: StaffMember[];
+  transactions: RevenueTransaction[];
+  products: SupplementProduct[];
+  monthlyOverhead: number;
   activeMember: Member;
   mode: AppMode;
   activeTab: MemberTab;
@@ -75,6 +91,7 @@ interface GymContextValue {
     prefs: { weeklyGoal?: number; reminderEnabled?: boolean; reminderTime?: string }
   ) => void;
   setDietGoal: (memberId: string, goal: DietGoal) => void;
+  assignDietPlan: (memberId: string, plan: AssignedDietPlan) => void;
   toggleMeal: (memberId: string, mealId: string) => void;
   logQuickMeal: (memberId: string) => void;
   adjustWater: (memberId: string, delta: number) => void;
@@ -90,6 +107,12 @@ interface GymContextValue {
   settleMemberDue: (memberId: string) => void;
   assignMemberPlan: (memberId: string, planName: string, validityDays: number) => void;
   addMember: (input: NewMemberInput) => Member;
+  addStaffMember: (input: Omit<StaffMember, 'id'>) => void;
+  updateStaffMember: (staffId: string, updates: Partial<Omit<StaffMember, 'id'>>) => void;
+  removeStaffMember: (staffId: string) => void;
+  setMonthlyOverhead: (amount: number) => void;
+  addTransaction: (tx: Omit<RevenueTransaction, 'id'>) => void;
+  sellProduct: (productId: string, method: 'UPI' | 'Cash') => void;
   addEnquiry: (input: Omit<EnquiryRecord, 'id' | 'createdAt'>) => EnquiryRecord;
   convertEnquiryToMember: (enquiryId: string) => void;
   dismissEnquiry: (enquiryId: string) => void;
@@ -114,6 +137,10 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<PersistedState>(() => ({
     members: buildSeedMembers(todayIso),
     enquiries: [],
+    staff: SEED_STAFF_MEMBERS,
+    transactions: buildSeedTransactions(todayIso),
+    products: SEED_PRODUCTS,
+    monthlyOverhead: DEFAULT_MONTHLY_OVERHEAD,
     activeMemberId: 'm-2048',
     mode: 'landing',
   }));
@@ -130,6 +157,19 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
           setState((prev) => ({
             members: parsed.members!,
             enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : prev.enquiries,
+            staff: Array.isArray(parsed.staff) && parsed.staff.length > 0 ? parsed.staff : prev.staff,
+            transactions:
+              Array.isArray(parsed.transactions) && parsed.transactions.length > 0
+                ? parsed.transactions
+                : prev.transactions,
+            products:
+              Array.isArray(parsed.products) && parsed.products.length > 0
+                ? parsed.products
+                : prev.products,
+            monthlyOverhead:
+              typeof parsed.monthlyOverhead === 'number'
+                ? parsed.monthlyOverhead
+                : prev.monthlyOverhead,
             activeMemberId: parsed.activeMemberId ?? prev.activeMemberId,
             mode: parsed.mode ?? prev.mode,
           }));
@@ -357,6 +397,26 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const assignDietPlan = useCallback(
+    (memberId: string, plan: AssignedDietPlan) => {
+      let targetName = 'Member';
+      setState((prev) => ({
+        ...prev,
+        members: prev.members.map((m) => {
+          if (m.id !== memberId) return m;
+          targetName = m.name;
+          return {
+            ...m,
+            dietGoal: plan.goal,
+            assignedDietPlan: plan,
+          };
+        }),
+      }));
+      showToast(`Custom diet plan saved for ${targetName}`);
+    },
+    [showToast]
+  );
+
   const toggleMeal = useCallback(
     (memberId: string, mealId: string) => {
       setState((prev) => ({
@@ -391,7 +451,7 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         members: prev.members.map((m) => {
           if (m.id !== memberId) return m;
-          const plan = DIET_PLANS[m.dietGoal];
+          const plan = m.assignedDietPlan ?? DIET_PLANS[m.dietGoal];
           const customMeals = m.customMealsByDate?.[todayIso] ?? [];
           const allMeals = [...plan.meals, ...customMeals];
           const checked = m.checkedMealsByDate[todayIso] ?? [];
@@ -704,10 +764,98 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  const addStaffMember = useCallback(
+    (input: Omit<StaffMember, 'id'>) => {
+      const record: StaffMember = {
+        ...input,
+        id: `st-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      };
+      setState((prev) => ({ ...prev, staff: [...prev.staff, record] }));
+      showToast(`Added ${record.name} to payroll`);
+    },
+    [showToast]
+  );
+
+  const updateStaffMember = useCallback(
+    (staffId: string, updates: Partial<Omit<StaffMember, 'id'>>) => {
+      setState((prev) => ({
+        ...prev,
+        staff: prev.staff.map((s) => (s.id === staffId ? { ...s, ...updates } : s)),
+      }));
+    },
+    []
+  );
+
+  const removeStaffMember = useCallback(
+    (staffId: string) => {
+      setState((prev) => ({
+        ...prev,
+        staff: prev.staff.filter((s) => s.id !== staffId),
+      }));
+      showToast('Removed staff member from payroll');
+    },
+    [showToast]
+  );
+
+  const setMonthlyOverhead = useCallback((amount: number) => {
+    setState((prev) => ({
+      ...prev,
+      monthlyOverhead: Math.max(0, amount),
+    }));
+  }, []);
+
+  const addTransaction = useCallback(
+    (tx: Omit<RevenueTransaction, 'id'>) => {
+      const record: RevenueTransaction = {
+        ...tx,
+        id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      };
+      setState((prev) => ({
+        ...prev,
+        transactions: [record, ...prev.transactions],
+      }));
+      showToast(`Recorded ₹${record.amount.toLocaleString('en-IN')} (${record.method})`);
+    },
+    [showToast]
+  );
+
+  const sellProduct = useCallback(
+    (productId: string, method: 'UPI' | 'Cash') => {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod || prod.stock <= 0) {
+        showToast('Product out of stock');
+        return;
+      }
+      const tx: RevenueTransaction = {
+        id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        date: todayIso,
+        title: `${prod.name} (Quick Sale)`,
+        category: 'Supplements',
+        method,
+        amount: prod.price,
+      };
+      setState((prev) => ({
+        ...prev,
+        products: prev.products.map((p) =>
+          p.id === productId
+            ? { ...p, stock: Math.max(0, p.stock - 1), soldThisMonth: p.soldThisMonth + 1 }
+            : p
+        ),
+        transactions: [tx, ...prev.transactions],
+      }));
+      showToast(`Sold ${prod.name} • ₹${prod.price.toLocaleString('en-IN')} (${method})`);
+    },
+    [state.products, todayIso, showToast]
+  );
+
   const resetDemoData = useCallback(() => {
     const fresh: PersistedState = {
       members: buildSeedMembers(todayIso),
       enquiries: [],
+      staff: SEED_STAFF_MEMBERS,
+      transactions: buildSeedTransactions(todayIso),
+      products: SEED_PRODUCTS,
+      monthlyOverhead: DEFAULT_MONTHLY_OVERHEAD,
       activeMemberId: 'm-2048',
       mode: 'member',
     };
@@ -721,6 +869,10 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     todayIso,
     members: state.members,
     enquiries: state.enquiries,
+    staff: state.staff,
+    transactions: state.transactions,
+    products: state.products,
+    monthlyOverhead: state.monthlyOverhead,
     activeMember,
     mode: state.mode,
     activeTab,
@@ -736,6 +888,7 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     toggleRestDay,
     updateAttendancePrefs,
     setDietGoal,
+    assignDietPlan,
     toggleMeal,
     logQuickMeal,
     adjustWater,
@@ -748,6 +901,12 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     settleMemberDue,
     assignMemberPlan,
     addMember,
+    addStaffMember,
+    updateStaffMember,
+    removeStaffMember,
+    setMonthlyOverhead,
+    addTransaction,
+    sellProduct,
     addEnquiry,
     convertEnquiryToMember,
     dismissEnquiry,

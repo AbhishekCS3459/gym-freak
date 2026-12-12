@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>National Gym Gomia - Loader</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#0a0f14; --bg2:#12202b; --lime:#c6ff2e; --green:#19e68c;
+  --text:#eef5f0; --muted:#8aa0a8; --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:
+    radial-gradient(55% 45% at 50% 36%,rgba(25,230,140,.14),transparent 70%),
+    radial-gradient(90% 50% at 50% 115%,var(--bg2),transparent 70%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid;place-items:center;overflow:hidden;position:relative;
+}
+/* grid + vignette */
+body::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 15%,transparent 72%);
+  mask-image:radial-gradient(circle at 50% 40%,#000 15%,transparent 72%);
+}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,transparent 45%,rgba(0,0,0,.55));}
+#sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+
+.loader{position:relative;z-index:1;width:min(360px,88vw);display:flex;flex-direction:column;align-items:center;gap:24px}
+
+/* ===== STAGE ===== */
+.stage{position:relative;width:min(260px,66vw);aspect-ratio:1;opacity:0;animation:fadeIn .9s var(--ease) .1s forwards}
+.glow{position:absolute;inset:-22%;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,255,46,.24),rgba(25,230,140,.08) 50%,transparent 70%);
+  animation:pulse 3s ease-in-out infinite}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spin{transform-origin:120px 120px;animation:spin 26s linear infinite}
+.spin-rev{transform-origin:120px 120px;animation:spin 40s linear infinite reverse}
+.track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:3}
+.prog{fill:none;stroke:url(#ringGrad);stroke-linecap:round;stroke-dasharray:628.3;stroke-dashoffset:628.3;
+  transform:rotate(-90deg);transform-origin:120px 120px}
+.prog.main{stroke-width:4}
+.prog.halo{stroke-width:9;opacity:.35;filter:blur(5px)}
+.dot{fill:#fff;filter:drop-shadow(0 0 5px var(--lime)) drop-shadow(0 0 12px var(--green))}
+/* radar sweep around the ring */
+.sweep{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 72%,rgba(198,255,46,.28) 100%);
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 79%,#000 80%,#000 87%,transparent 88%);
+  mask-image:radial-gradient(circle closest-side,transparent 79%,#000 80%,#000 87%,transparent 88%);
+  animation:spin 3.4s linear infinite}
+/* completion shockwave */
+.wave{position:absolute;inset:8%;border-radius:50%;border:2px solid var(--lime);opacity:0;pointer-events:none}
+.done .wave{animation:wave 1.1s ease-out forwards}
+.done .wave.w2{animation-delay:.18s}
+
+/* ===== DUMBBELL ===== */
+.lift-wrap{position:absolute;left:50%;top:50%;width:64%;transform:translate(-50%,-56%);opacity:0;
+  animation:scaleIn 1s var(--ease) .5s forwards}
+.dumbbell{width:100%;display:block;overflow:visible;
+  filter:drop-shadow(0 0 10px rgba(198,255,46,.3));
+  animation:lift 3.4s cubic-bezier(.45,0,.2,1) 1.5s infinite}
+.plates{transform-origin:100px 50px;animation:shake 3.4s linear 1.5s infinite}
+.shine{animation:shine 3.4s ease-in-out 1.5s infinite}
+.neon{animation:neonPulse 3.4s ease-in-out 1.5s infinite}
+.shadow{position:absolute;left:50%;bottom:-20%;width:72%;height:12%;transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);
+  animation:shadow 3.4s cubic-bezier(.45,0,.2,1) 1.5s infinite}
+.done .dumbbell{animation:lock .8s var(--ease) forwards}
+.done .plates,.done .shine{animation:none}
+.done .neon{animation:none;opacity:1}
+.done .shadow{animation:none;transform:translateX(-50%) scale(.7);opacity:.45}
+
+/* ===== NAME ===== */
+.name{display:flex;align-items:center;gap:11px;opacity:0;transform:translateY(10px);animation:rise .8s var(--ease) 1.1s forwards}
+.badge{background:linear-gradient(135deg,var(--lime),#9be83a);color:#0b1117;font-weight:700;font-size:11px;
+  padding:6px 7px;border-radius:7px;box-shadow:0 0 16px rgba(198,255,46,.5)}
+.title{margin:0;font-size:clamp(14px,4vw,17px);letter-spacing:.22em;font-weight:700;white-space:nowrap}
+.title span{display:inline-block;opacity:0;transform:translateY(8px);animation:rise .6s var(--ease) forwards}
+.title .sp{width:.5em}
+.done .title{background:linear-gradient(100deg,var(--text) 40%,var(--lime) 50%,var(--text) 60%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:titleShine 1.2s ease-out .3s 1}
+.done .title span{-webkit-text-fill-color:transparent}
+
+/* ===== METER ===== */
+.meter{width:100%;opacity:0;transform:translateY(10px);animation:rise .8s var(--ease) 1.3s forwards}
+.cap-row{display:flex;align-items:center;gap:8px}
+.cap{width:6px;height:22px;border-radius:3px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;position:relative;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.bar::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(10,15,20,.75) 11px 13px)}
+.fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--lime),var(--green));
+  position:relative;box-shadow:0 0 14px rgba(25,230,140,.7)}
+.fill::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);
+  background-size:200% 100%;animation:sweepBar 1.5s linear infinite}
+.fill::after{content:"";position:absolute;right:-3px;top:50%;width:10px;height:10px;transform:translateY(-50%);
+  border-radius:50%;background:#fff;filter:blur(3px);opacity:.8}
+.info{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;letter-spacing:.22em;font-weight:500}
+.info #label{color:var(--muted);transition:opacity .25s,transform .25s}
+.info #pct{color:var(--lime);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:14px}
+.dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .4s,box-shadow .4s}
+.dots i.on{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+
+/* ===== SPARKS ===== */
+.spark{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 8px var(--lime);opacity:0;animation:float linear infinite}
+
+.loader.leave{animation:leave .7s ease-in forwards}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeIn{to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:translate(-50%,-56%) scale(.7)}to{opacity:1;transform:translate(-50%,-56%) scale(1)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes lift{
+  0%{transform:translateY(9px)}
+  45%{transform:translateY(-15px)}
+  60%{transform:translateY(-15px)}
+  85%{transform:translateY(9px)}
+  92%{transform:translateY(5px)}
+  100%{transform:translateY(9px)}}
+@keyframes lock{from{transform:translateY(9px)}to{transform:translateY(-15px) scale(1.07)}}
+@keyframes shake{
+  0%,45%{transform:translateX(0)}
+  48%{transform:translateX(.7px)}51%{transform:translateX(-.7px)}54%{transform:translateX(.5px)}57%{transform:translateX(-.4px)}60%,100%{transform:translateX(0)}}
+@keyframes shadow{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}45%,60%{transform:translateX(-50%) scale(.7);opacity:.45}}
+@keyframes shine{0%{transform:translateX(-120px) skewX(-20deg)}50%,100%{transform:translateX(150px) skewX(-20deg)}}
+@keyframes neonPulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes sweepBar{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-75vh);opacity:0}}
+@keyframes wave{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes titleShine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes leave{to{opacity:0;transform:scale(1.05)}}
+
+@media (prefers-reduced-motion:reduce){
+  .spin,.spin-rev,.sweep,.glow,.dumbbell,.plates,.shine,.neon,.shadow,.fill::before,.spark{animation:none!important}
+  .spark{display:none}
+}
+</style>
+</head>
+<body>
+<div id="sparks" aria-hidden="true"></div>
+
+<main class="loader" id="loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading">
+  <div class="stage">
+    <div class="glow"></div>
+    <div class="sweep"></div>
+    <div class="wave"></div><div class="wave w2"></div>
+
+    <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#19e68c"/><stop offset="1" stop-color="#c6ff2e"/>
+        </linearGradient>
+      </defs>
+      <g class="spin" id="ticks"></g>
+      <circle class="spin-rev" cx="120" cy="120" r="90" fill="none" stroke="rgba(198,255,46,.22)" stroke-width="1" stroke-dasharray="2 9"/>
+      <circle class="track" cx="120" cy="120" r="100"/>
+      <circle class="prog halo" id="ringHalo" cx="120" cy="120" r="100"/>
+      <circle class="prog main" id="ringBar" cx="120" cy="120" r="100"/>
+      <circle class="dot" id="dot" cx="120" cy="20" r="4"/>
+    </svg>
+
+    <div class="lift-wrap">
+      <svg class="dumbbell" viewBox="0 0 200 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7fafb"/><stop offset=".3" stop-color="#a3b3bb"/>
+            <stop offset=".52" stop-color="#e6eef1"/><stop offset=".8" stop-color="#5d6d75"/><stop offset="1" stop-color="#36444b"/>
+          </linearGradient>
+          <linearGradient id="plate" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#121c23"/><stop offset=".35" stop-color="#3a5765"/>
+            <stop offset=".6" stop-color="#2a404b"/><stop offset="1" stop-color="#0f171d"/>
+          </linearGradient>
+          <linearGradient id="plateV" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+          </linearGradient>
+          <linearGradient id="neon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c6ff2e"/><stop offset="1" stop-color="#19e68c"/>
+          </linearGradient>
+          <pattern id="knurl" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M0 0H3M0 0V3" stroke="#222f35" stroke-width=".7" opacity=".8"/>
+          </pattern>
+          <clipPath id="gripClip"><rect x="58" y="43" width="84" height="14" rx="2"/></clipPath>
+          <g id="side">
+            <!-- end cap with bolt -->
+            <rect x="12" y="40" width="8" height="20" rx="3" fill="url(#plate)" stroke="#4d6571" stroke-width=".8"/>
+            <circle cx="16" cy="50" r="2.2" fill="url(#chrome)"/>
+            <!-- outer rubber plate -->
+            <rect x="20" y="29" width="12" height="42" rx="3.5" fill="url(#plate)" stroke="#4d6571" stroke-width=".8"/>
+            <rect x="20" y="29" width="12" height="42" rx="3.5" fill="url(#plateV)"/>
+            <rect x="24" y="34" width="3" height="32" rx="1.5" fill="url(#neon)" class="neon"/>
+            <!-- big plate -->
+            <rect x="33" y="17" width="16" height="66" rx="5" fill="url(#plate)" stroke="#5f7b89" stroke-width=".9"/>
+            <rect x="33" y="17" width="16" height="66" rx="5" fill="url(#plateV)"/>
+            <rect x="38.5" y="23" width="4.5" height="54" rx="2.2" fill="url(#neon)" class="neon"/>
+            <rect x="35" y="19" width="12" height="2.5" rx="1.2" fill="#fff" opacity=".22"/>
+            <!-- collar -->
+            <rect x="49" y="41" width="9" height="18" rx="2.2" fill="url(#chrome)" stroke="#2c383e" stroke-width=".5"/>
+            <rect x="52" y="41" width="1.2" height="18" fill="#fff" opacity=".5"/>
+            <rect x="55.5" y="41" width="1" height="18" fill="#000" opacity=".25"/>
+          </g>
+        </defs>
+
+        <g class="plates">
+          <use href="#side"/>
+          <use href="#side" transform="translate(200,0) scale(-1,1)"/>
+          <text x="41" y="50" transform="rotate(-90 41 50)" text-anchor="middle" dominant-baseline="middle" font-size="5" font-family="Space Grotesk,sans-serif" font-weight="700" fill="#9bb4c0" opacity=".55" letter-spacing="1.2">20 KG</text>
+          <text x="159" y="50" transform="rotate(-90 159 50)" text-anchor="middle" dominant-baseline="middle" font-size="5" font-family="Space Grotesk,sans-serif" font-weight="700" fill="#9bb4c0" opacity=".55" letter-spacing="1.2">20 KG</text>
+        </g>
+        <!-- grip -->
+        <rect x="58" y="43" width="84" height="14" rx="2" fill="url(#chrome)"/>
+        <rect x="58" y="43" width="84" height="14" rx="2" fill="url(#knurl)"/>
+        <rect x="58" y="44" width="84" height="2.4" fill="#fff" opacity=".5"/>
+        <rect x="58" y="54.5" width="84" height="2.5" fill="#000" opacity=".25"/>
+        <rect x="94" y="43" width="12" height="14" fill="#1a252b" opacity=".35"/>
+        <g clip-path="url(#gripClip)"><rect class="shine" x="70" y="42" width="12" height="16" fill="#fff" opacity=".55"/></g>
+      </svg>
+      <div class="shadow"></div>
+    </div>
+  </div>
+
+  <div class="name"><span class="badge">NG</span><h1 class="title" id="gymName"></h1></div>
+
+  <div class="meter">
+    <div class="cap-row">
+      <span class="cap"></span>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <span class="cap"></span>
+    </div>
+    <div class="info"><span id="label">WARMING UP</span><span id="pct">0%</span></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  /* ---------- settings ---------- */
+  var GYM_NAME = 'NATIONAL GYM GOMIA';
+  var AUTO_DEMO = true;      // set to false when you connect real progress
+  var STAGES = [             // [start percent, label]
+    [0, 'WARMING UP'], [35, 'LOADING PLATES'], [70, 'ALMOST THERE'], [100, 'READY TO LIFT']
+  ];
+
+  var C = 2 * Math.PI * 100;
+  var $ = function (id) { return document.getElementById(id); };
+  var ring = $('ringBar'), halo = $('ringHalo'), dot = $('dot'), fill = $('fill');
+  var pct = $('pct'), label = $('label'), loader = $('loader'), dots = $('dots').children;
+  var lastStage = -1, finished = false;
+
+  /* title: letter by letter */
+  var title = $('gymName');
+  GYM_NAME.split('').forEach(function (ch, i) {
+    var s = document.createElement('span');
+    if (ch === ' ') s.className = 'sp';
+    s.innerHTML = ch === ' ' ? '&nbsp;' : ch;
+    s.style.animationDelay = (1.1 + i * 0.04) + 's';
+    title.appendChild(s);
+  });
+
+  /* gauge ticks */
+  var t = '';
+  for (var i = 0; i < 60; i++) {
+    var a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = big ? 108 : 110, r2 = 114;
+    t += '<line x1="' + (120 + r1 * Math.sin(a)).toFixed(2) + '" y1="' + (120 - r1 * Math.cos(a)).toFixed(2) +
+         '" x2="' + (120 + r2 * Math.sin(a)).toFixed(2) + '" y2="' + (120 - r2 * Math.cos(a)).toFixed(2) +
+         '" stroke="rgba(198,255,46,' + (big ? .55 : .2) + ')" stroke-width="' + (big ? 1.6 : 1) + '"/>';
+  }
+  $('ticks').innerHTML = t;
+
+  /* floating sparks */
+  var box = $('sparks');
+  for (var s = 0; s < 18; s++) {
+    var el = document.createElement('span');
+    el.className = 'spark';
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.animationDuration = (5 + Math.random() * 6) + 's';
+    el.style.animationDelay = (Math.random() * 6) + 's';
+    box.appendChild(el);
+  }
+
+  function stageIndex(p) {
+    var idx = 0;
+    for (var k = 0; k < STAGES.length; k++) if (p >= STAGES[k][0]) idx = k;
+    return idx;
+  }
+
+  /* Call setProgress(0-100) from your own code */
+  function setProgress(p) {
+    p = Math.max(0, Math.min(100, p));
+    var off = C * (1 - p / 100);
+    ring.style.strokeDashoffset = off;
+    halo.style.strokeDashoffset = off;
+    var ang = (p / 100) * 2 * Math.PI;
+    dot.setAttribute('cx', (120 + 100 * Math.sin(ang)).toFixed(2));
+    dot.setAttribute('cy', (120 - 100 * Math.cos(ang)).toFixed(2));
+    fill.style.width = p + '%';
+    pct.textContent = Math.round(p) + '%';
+    loader.setAttribute('aria-valuenow', Math.round(p));
+
+    var si = stageIndex(p);
+    if (si !== lastStage) {
+      lastStage = si;
+      label.style.opacity = 0; label.style.transform = 'translateY(4px)';
+      setTimeout(function () {
+        label.textContent = STAGES[si][1];
+        label.style.opacity = 1; label.style.transform = 'none';
+      }, 180);
+      for (var d = 0; d < dots.length; d++) dots[d].className = d <= si ? 'on' : '';
+    }
+    if (p >= 100) finish();
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    document.body.classList.add('done');
+    setTimeout(function () { loader.classList.add('leave'); }, 1900);
+    setTimeout(function () {
+      if (typeof window.onLoaderComplete === 'function') window.onLoaderComplete();
+      else if (AUTO_DEMO) restart();
+    }, 2700);
+  }
+
+  function restart() {
+    finished = false; lastStage = -1;
+    document.body.classList.remove('done');
+    loader.classList.remove('leave');
+    setProgress(0);
+    demo();
+  }
+
+  /* fake progress for preview only */
+  function demo() {
+    var start = performance.now(), dur = 5600;
+    (function tick(now) {
+      var x = Math.min((now - start) / dur, 1);
+      var e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+      setProgress(e * 100);
+      if (x < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  window.setProgress = setProgress;
+  setProgress(0);
+  if (AUTO_DEMO) setTimeout(demo, 1200);
+})();
+</script>
+</body>
+</html>

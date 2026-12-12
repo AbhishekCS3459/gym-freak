@@ -7,6 +7,7 @@ import { LandingHero } from './LandingHero';
 import { LandingAbout } from './LandingAbout';
 import { LandingFacilities } from './LandingFacilities';
 import { LandingTrainingAndWhy } from './LandingTrainingAndWhy';
+import { LandingAppSolutions } from './LandingAppSolutions';
 import { LandingMembershipAndStory } from './LandingMembershipAndStory';
 import { LandingGallery } from './LandingGallery';
 import { LandingLocationAndFooter } from './LandingLocationAndFooter';
@@ -57,6 +58,11 @@ export function LandingPage({ onMemberLogin, pwa }: LandingPageProps) {
 
         <LandingTrainingAndWhy
           onSelectGoal={(goal) => openEnquiry({ goal })}
+        />
+
+        <LandingAppSolutions
+          onOpenMemberPortal={onMemberLogin}
+          onEnquireNow={() => openEnquiry()}
         />
 
         <LandingMembershipAndStory

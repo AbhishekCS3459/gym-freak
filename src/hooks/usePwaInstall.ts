@@ -27,18 +27,15 @@ export function usePwaInstall(): PwaInstallState {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isStandalone, setIsStandalone] = useState(false);
   const [isIos, setIsIos] = useState(false);
-  const [isSecureContext, setIsSecureContext] = useState(
-    typeof window !== 'undefined' ? window.isSecureContext : true
-  );
+  const [isSecureContext, setIsSecureContext] = useState(true);
   const [swStatus, setSwStatus] = useState<SwStatus>('checking');
-  const [isOnline, setIsOnline] = useState(
-    typeof navigator !== 'undefined' ? navigator.onLine : true
-  );
+  const [isOnline, setIsOnline] = useState(true);
   const [installDismissed, setInstallDismissed] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
 
   useEffect(() => {
     setIsSecureContext(window.isSecureContext);
+    setIsOnline(navigator.onLine);
 
     const checkStandalone = () => {
       const mediaStandalone = window.matchMedia('(display-mode: standalone)').matches;

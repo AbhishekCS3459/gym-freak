@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'facilities', label: 'Facilities' },
+  { id: 'promises', label: 'Promises' },
   { id: 'membership', label: 'Membership' },
   { id: 'contact', label: 'Contact' },
 ] as const;

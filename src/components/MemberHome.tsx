@@ -112,7 +112,11 @@ export function MemberHome() {
   const status = getMemberStatus(activeMember, todayIso);
   const streak = getMemberStreak(activeMember, todayIso);
   const checkedIn = isCheckedInToday(activeMember, todayIso);
-  const dietPlan = DIET_PLANS[activeMember.dietGoal];
+  const assigned = activeMember.assignedDietPlan;
+  const dietPlan =
+    assigned && assigned.goal === activeMember.dietGoal
+      ? assigned
+      : DIET_PLANS[activeMember.dietGoal];
   const customMeals = activeMember.customMealsByDate?.[todayIso] ?? [];
   const allTodayMeals = [...dietPlan.meals, ...customMeals];
   const checkedMealIds = activeMember.checkedMealsByDate[todayIso] ?? [];

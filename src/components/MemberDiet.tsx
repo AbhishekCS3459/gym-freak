@@ -27,7 +27,10 @@ export function MemberDiet() {
   const [carbs, setCarbs] = useState('35');
   const [fats, setFats] = useState('9');
 
-  const plan = DIET_PLANS[activeMember.dietGoal];
+  const assigned = activeMember.assignedDietPlan;
+  const usingAssigned = Boolean(assigned && assigned.goal === activeMember.dietGoal);
+  const plan = usingAssigned && assigned ? assigned : DIET_PLANS[activeMember.dietGoal];
+  const waterGoal = (usingAssigned && assigned?.waterTarget) || 8;
   const customMeals = activeMember.customMealsByDate?.[todayIso] ?? [];
   const allMeals = [...plan.meals, ...customMeals];
   const checkedMealIds = activeMember.checkedMealsByDate[todayIso] ?? [];
@@ -108,7 +111,7 @@ export function MemberDiet() {
         <div className="flex items-center gap-2">
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#d7f54a]/35 bg-[#d7f54a]/10 px-3 py-1 text-[11px] font-semibold text-[#d7f54a]">
             <Sparkles className="h-3 w-3" />
-            Coach Curated
+            {usingAssigned ? 'Assigned for You' : 'Coach Curated'}
           </span>
           <button
             type="button"
@@ -239,6 +242,18 @@ export function MemberDiet() {
             </div>
           </section>
 
+          {/* Coach Personalized Note (if assigned by Manager Diet Studio) */}
+          {usingAssigned && assigned?.coachNote && (
+            <div className="rounded-2xl border border-[#d7f54a]/30 bg-[#d7f54a]/8 px-4 py-3">
+              <p className="text-[10px] font-bold tracking-[0.12em] text-[#d7f54a] uppercase">
+                Coach Note • Updated {assigned.updatedAt}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ng-text)]">
+                {assigned.coachNote}
+              </p>
+            </div>
+          )}
+
           {/* Hydration Tracker Card */}
           <section className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--ng-border)] bg-[var(--ng-surface)] p-4">
             <div className="flex items-center gap-3">
@@ -250,7 +265,7 @@ export function MemberDiet() {
                   Daily Water Intake
                 </p>
                 <p className="tabular-nums text-[11px] text-[var(--ng-text-muted)]">
-                  {waterGlasses} / 8 glasses logged
+                  {waterGlasses} / {waterGoal} glasses logged
                 </p>
               </div>
             </div>

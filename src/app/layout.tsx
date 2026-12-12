@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { GymProvider } from '../context/GymContext';
 import { SwRegistrar } from '../components/SwRegistrar';
+import { PageRefreshLoader } from '../components/DumbbellLoader';
 import './globals.css';
 
 const inter = Inter({
@@ -70,6 +71,7 @@ export default function RootLayout({
       className={`dark scroll-smooth ${inter.variable} ${spaceGrotesk.variable}`}
     >
       <body className="bg-[#0e131a] text-white antialiased selection:bg-[#D6FF27] selection:text-[#0e131a]">
+        <PageRefreshLoader />
         <GymProvider>
           {children}
           <SwRegistrar />

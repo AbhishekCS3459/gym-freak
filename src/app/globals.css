@@ -161,13 +161,295 @@ body {
   animation: viewEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Minimalistic Premium Dumbbell Loader animations (60fps transform/opacity) */
+@keyframes ngFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ngScaleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ngRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ngRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ngRingSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ngGlowPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Realistic lift: steady rise, brief isometric hold at top, weighted lower + small bounce */
+@keyframes ngDumbbellLift {
+  0% {
+    transform: translateY(8px);
+  }
+  42% {
+    transform: translateY(-13px);
+  }
+  58% {
+    transform: translateY(-13px);
+  }
+  84% {
+    transform: translateY(8px);
+  }
+  92% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(8px);
+  }
+}
+
+/* Subtle natural micro-tremor on heavy plates near the peak hold */
+@keyframes ngPlateMicroShake {
+  0%,
+  40%,
+  62%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(0.6px);
+  }
+  49% {
+    transform: translateX(-0.6px);
+  }
+  53% {
+    transform: translateX(0.45px);
+  }
+  57% {
+    transform: translateX(-0.35px);
+  }
+}
+
+@keyframes ngFloorShadow {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.72;
+  }
+  42%,
+  58% {
+    transform: scaleX(0.72) scaleY(0.8);
+    opacity: 0.34;
+  }
+  84% {
+    transform: scaleX(1.04) scaleY(1);
+    opacity: 0.78;
+  }
+}
+
+@keyframes ngMetalReflect {
+  0% {
+    transform: translateX(-110px) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  48%,
+  100% {
+    transform: translateX(140px) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ngBarShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes ngSparkDrift {
+  0% {
+    transform: translateY(12px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-48px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes ngSuccessWave {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+@keyframes ngDumbbellLock {
+  from {
+    transform: translateY(4px) scale(1);
+  }
+  to {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
+.ng-loader-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 18%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 44%, #000 18%, transparent 72%);
+}
+
+.ng-enter-ring {
+  opacity: 0;
+  animation: ngFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.ng-enter-dumbbell {
+  opacity: 0;
+  animation: ngScaleFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+.ng-enter-name {
+  opacity: 0;
+  animation: ngRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.ng-enter-meter {
+  opacity: 0;
+  animation: ngRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+
+.ng-ring-spin {
+  transform-origin: 120px 120px;
+  animation: ngRingSpin 28s linear infinite;
+}
+
+.ng-ring-spin-rev {
+  transform-origin: 120px 120px;
+  animation: ngRingSpinReverse 42s linear infinite;
+}
+
+.ng-glow-pulse {
+  animation: ngGlowPulse 3.2s ease-in-out infinite;
+}
+
+.ng-dumbbell-lift {
+  animation: ngDumbbellLift 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.4s infinite;
+  will-change: transform;
+}
+
+.ng-dumbbell-done {
+  animation: ngDumbbellLock 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ng-plates-shake {
+  transform-origin: 110px 55px;
+  animation: ngPlateMicroShake 2.8s linear 0.4s infinite;
+}
+
+.ng-floor-shadow {
+  animation: ngFloorShadow 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.4s infinite;
+  will-change: transform, opacity;
+}
+
+.ng-metal-reflect {
+  animation: ngMetalReflect 2.8s ease-in-out 0.4s infinite;
+  will-change: transform, opacity;
+}
+
+.ng-bar-shimmer {
+  animation: ngBarShimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.ng-spark-drift {
+  animation: ngSparkDrift 3.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.ng-success-wave {
+  animation: ngSuccessWave 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-pulse-ring,
-  .animate-view-enter {
+  .animate-view-enter,
+  .ng-ring-spin,
+  .ng-ring-spin-rev,
+  .ng-glow-pulse,
+  .ng-dumbbell-lift,
+  .ng-plates-shake,
+  .ng-floor-shadow,
+  .ng-metal-reflect,
+  .ng-bar-shimmer,
+  .ng-spark-drift {
     animation: none !important;
+  }
+  .ng-enter-ring,
+  .ng-enter-dumbbell,
+  .ng-enter-name,
+  .ng-enter-meter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .ng-spark-drift {
+    display: none;
   }
 }
 

@@ -1,4 +1,14 @@
-import type { DietGoal, DietPlan, FootfallDay, Member, WorkoutFocus } from '../types/gym';
+import type {
+  DietGoal,
+  DietPlan,
+  FootfallDay,
+  MealItem,
+  Member,
+  RevenueTransaction,
+  StaffMember,
+  SupplementProduct,
+  WorkoutFocus,
+} from '../types/gym';
 
 export function formatLocalDate(date: Date): string {
   const y = date.getFullYear();
@@ -515,3 +525,184 @@ export function getBaselineFootfall(todayIso: string, checkedInTodayCount: numbe
   }
   return result;
 }
+
+export const COACH_MEAL_SWAPS: Omit<MealItem, 'id'>[] = [
+  {
+    time: '07:30 AM',
+    slot: 'Breakfast',
+    title: '6 Egg Whites + Oats Chilla',
+    description: 'High-protein desi breakfast with oats, spinach & black coffee',
+    kcal: 490,
+    protein: 38,
+    carbs: 48,
+    fats: 14,
+  },
+  {
+    time: '11:00 AM',
+    slot: 'Mid-Morning',
+    title: 'Whey Isolate + Roasted Chana',
+    description: '1 scoop whey isolate + 35g roasted chana for sustained energy',
+    kcal: 280,
+    protein: 31,
+    carbs: 26,
+    fats: 5,
+  },
+  {
+    time: '02:00 PM',
+    slot: 'Lunch',
+    title: '200g Grilled Chicken + Jeera Rice',
+    description: 'Chicken breast, steamed jeera rice, yellow dal & kachumber salad',
+    kcal: 740,
+    protein: 52,
+    carbs: 88,
+    fats: 16,
+  },
+  {
+    time: '02:00 PM',
+    slot: 'Lunch',
+    title: 'Soya & Paneer Power Thali',
+    description: '100g paneer + 40g soya chunks, 2 multigrain rotis, curd & salad',
+    kcal: 680,
+    protein: 46,
+    carbs: 72,
+    fats: 20,
+  },
+  {
+    time: '05:30 PM',
+    slot: 'Pre-Workout',
+    title: 'Boiled Sweet Potato + Black Coffee',
+    description: '180g shakarkandi with rock salt + strong black coffee',
+    kcal: 240,
+    protein: 5,
+    carbs: 50,
+    fats: 1,
+  },
+  {
+    time: '07:30 PM',
+    slot: 'Post-Workout',
+    title: 'Whey Shake + 2 Bananas',
+    description: 'Fast-absorbing protein + glycogen reload within 30 mins of training',
+    kcal: 360,
+    protein: 28,
+    carbs: 56,
+    fats: 3,
+  },
+  {
+    time: '09:00 PM',
+    slot: 'Dinner',
+    title: 'Low-Oil Paneer Bhurji + 2 Rotis',
+    description: '150g paneer bhurji cooked in 1 tsp ghee + 2 phulkas & cucumber',
+    kcal: 510,
+    protein: 34,
+    carbs: 46,
+    fats: 19,
+  },
+];
+
+export const SEED_STAFF_MEMBERS: StaffMember[] = [
+  {
+    id: 'st-1',
+    name: 'Vikram Verma',
+    role: 'Head Strength Coach',
+    monthlySalary: 16000,
+    paidThisMonth: true,
+  },
+  {
+    id: 'st-2',
+    name: 'Rohan Kumar',
+    role: 'Evening Floor Trainer',
+    monthlySalary: 11000,
+    paidThisMonth: true,
+  },
+  {
+    id: 'st-3',
+    name: 'Ankit Mahto',
+    role: 'Front Desk & Operations',
+    monthlySalary: 8500,
+    paidThisMonth: false,
+  },
+];
+
+export const SEED_PRODUCTS: SupplementProduct[] = [
+  {
+    id: 'prd-1',
+    name: 'Raw Whey Protein (2 kg)',
+    brand: 'National Nutrition Bar',
+    price: 3800,
+    stock: 9,
+    soldThisMonth: 5,
+  },
+  {
+    id: 'prd-2',
+    name: 'Micronized Creatine (250g)',
+    brand: 'NG Pro Series',
+    price: 950,
+    stock: 14,
+    soldThisMonth: 8,
+  },
+  {
+    id: 'prd-3',
+    name: 'Pre-Workout Formula',
+    brand: 'Gomia Fuel',
+    price: 1450,
+    stock: 7,
+    soldThisMonth: 4,
+  },
+];
+
+export function buildSeedTransactions(todayIso: string): RevenueTransaction[] {
+  return [
+    {
+      id: 'tx-1',
+      date: addDays(todayIso, -11),
+      title: 'Quarterly Pro Plan — Renewal',
+      category: 'Membership',
+      method: 'UPI',
+      amount: 14500,
+      memberName: 'Batch Week 1 Renewals',
+    },
+    {
+      id: 'tx-2',
+      date: addDays(todayIso, -9),
+      title: 'Raw Whey Protein (2 kg) × 3',
+      category: 'Supplements',
+      method: 'Cash',
+      amount: 11400,
+    },
+    {
+      id: 'tx-3',
+      date: addDays(todayIso, -6),
+      title: 'Annual Elite & Monthly Renewals',
+      category: 'Membership',
+      method: 'UPI',
+      amount: 22500,
+      memberName: 'Batch Week 2 Sign-ups',
+    },
+    {
+      id: 'tx-4',
+      date: addDays(todayIso, -3),
+      title: 'Creatine + Pre-Workout Sales',
+      category: 'Supplements',
+      method: 'UPI',
+      amount: 13400,
+    },
+    {
+      id: 'tx-5',
+      date: todayIso,
+      title: 'Monthly Basic & Walk-in Collections',
+      category: 'Membership',
+      method: 'Cash',
+      amount: 16800,
+    },
+  ];
+}
+
+export const LAST_MONTH_BASELINE_WEEKS = [
+  { label: 'Week 1', lastMonth: 15200 },
+  { label: 'Week 2', lastMonth: 17800 },
+  { label: 'Week 3', lastMonth: 16400 },
+  { label: 'Week 4', lastMonth: 18900 },
+];
+
+export const DEFAULT_MONTHLY_OVERHEAD = 14500; // Sample rent, electricity & equipment upkeep
+
