@@ -1,6 +1,15 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: [
+    '192.168.31.233',
+    '192.168.*.*',
+    '10.*.*.*',
+    '*.trycloudflare.com',
+    '*.ngrok-free.app',
+    '*.local',
+    '**.*',
+  ],
   images: {
     unoptimized: true,
   },

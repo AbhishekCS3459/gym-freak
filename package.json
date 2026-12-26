@@ -1,34 +1,43 @@
 {
-  "name": "national-gym-gomia",
+  "name": "flex-fitness-app",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "National Gym Gomia — Member & Manager Progressive Web App",
+  "description": "Flex — Production-ready Fitness Web App & PWA",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 3000",
-    "tunnel": "cloudflared tunnel --url http://127.0.0.1:3000",
-    "mobile": "npm run build && (npx next start -H 127.0.0.1 -p 3000 & SERVER_PID=$!; trap 'kill $SERVER_PID 2>/dev/null' EXIT INT TERM; sleep 2 && cloudflared tunnel --url http://127.0.0.1:3000)",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "@tanstack/react-query": "^5.108.10",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.90.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

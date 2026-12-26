@@ -1,7 +1,10 @@
-'use client';
-
-import { AuthScreen } from '../../components/AuthScreen';
+import { Suspense } from 'react';
+import { AuthForm } from '@/components/auth/AuthForm';
 
 export default function LoginPage() {
-  return <AuthScreen />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#1C1B1D]" />}>
+      <AuthForm mode="login" />
+    </Suspense>
+  );
 }

@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#090b0f"/>
-  <rect x="64" y="64" width="384" height="384" rx="88" fill="#d4f82d"/>
-  <text x="256" y="316" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="210" letter-spacing="-8" fill="#090b0f">NG</text>
+  <defs>
+    <linearGradient id="flexGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D3A6F7"/>
+      <stop offset="50%" stop-color="#356BF0"/>
+      <stop offset="100%" stop-color="#E6197F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#1C1B1D"/>
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="url(#flexGrad)" opacity="0.16"/>
+  <path d="M130 165 L230 256 L130 347" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M255 165 L355 256 L255 347" fill="none" stroke="#356BF0" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -1,20 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
-import { GymProvider } from '../context/GymContext';
-import { SwRegistrar } from '../components/SwRegistrar';
-import { PageRefreshLoader } from '../components/DumbbellLoader';
+import { Lato, Nunito_Sans } from 'next/font/google';
+import { QueryProvider } from '@/providers/QueryProvider';
 import './globals.css';
 
-const inter = Inter({
+const nunitoSans = Nunito_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['600', '700', '800'],
+  variable: '--font-nunito-sans',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
+const lato = Lato({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
-  weight: ['500', '600', '700'],
+  weight: ['400', '700'],
+  variable: '--font-lato',
   display: 'swap',
 });
 
@@ -22,25 +21,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
   ),
-  title: 'NATIONAL GYM GOMIA — Built For Strength | Gomia, Jharkhand',
+  title: {
+    default: 'Flex — Your Ultimate Fitness Companion',
+    template: '%s | Flex',
+  },
   description:
-    'National Gym Gomia in Gomia, Jharkhand — strength training, free weights, cardio, conditioning, and our official Member & Manager Progressive Web App.',
-  applicationName: 'NG Gomia',
+    'Guided studio workouts, multi-week training programs, elite coaches, and activity tracking built for every fitness level.',
+  applicationName: 'Flex',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'NG Gomia',
-  },
-  formatDetection: {
-    telephone: false,
-  },
-  openGraph: {
-    type: 'website',
-    title: 'NATIONAL GYM GOMIA — Your Stronger Self Starts Here',
-    description:
-      'More than a gym. Build discipline, push limits, and track your attendance & diet at National Gym Gomia, Jharkhand.',
-    images: [{ url: '/images/hero-gomia.jpg' }],
+    title: 'Flex',
   },
   icons: {
     icon: [
@@ -52,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0e131a',
+  themeColor: '#1C1B1D',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -68,14 +60,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${inter.variable} ${spaceGrotesk.variable}`}
+      className={`dark ${nunitoSans.variable} ${lato.variable}`}
     >
-      <body className="bg-[#0e131a] text-white antialiased selection:bg-[#D6FF27] selection:text-[#0e131a]">
-        <PageRefreshLoader />
-        <GymProvider>
-          {children}
-          <SwRegistrar />
-        </GymProvider>
+      <body className="flex-studio-glow min-h-screen bg-[#1C1B1D] text-white antialiased selection:bg-[#356BF0] selection:text-white">
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   );

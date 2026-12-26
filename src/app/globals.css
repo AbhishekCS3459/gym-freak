@@ -1,67 +1,72 @@
 @import "tailwindcss";
 
-:root,
-[data-theme='dark'] {
+:root {
   color-scheme: dark;
-  --ng-bg: #0e131a;
-  --ng-surface: #18212c;
-  --ng-surface-2: #212d3b;
-  --ng-border: rgba(148, 163, 184, 0.22);
-  --ng-text: #ffffff;
-  --ng-text-muted: #b6c2d2;
-  --ng-accent: #d7f54a;
-  --ng-accent-ink: #0a0f14;
-  --bg-primary: #0e131a;
-  --bg-secondary: #141c26;
-  --bg-card: #19232f;
-  --lime-primary: #D6FF27;
-  --lime-secondary: #00E5A3;
-  --text-primary: #FFFFFF;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --accent-success: #00E5A3;
-  --border-subtle: rgba(148, 163, 184, 0.2);
+  --flex-bg: #1C1B1D;
+  --flex-surface: #2C2B2F;
+  --flex-surface-elevated: #2C2B2F;
+  --flex-blue: #356BF0;
+  --flex-blue-hover: #487BF5;
+  /* Accessible blue text on #1C1B1D (6.90:1) and #2C2B2F (5.65:1) */
+  --flex-blue-text: #7AA2FF;
+  --flex-lilac: #D3A6F7;
+  --flex-magenta: #E6197F;
+  /* Accessible magenta fill behind white text (5.54:1) */
+  --flex-magenta-fill: #C9126D;
+  --flex-magenta-text: #FF90C2;
+  --flex-cyan: #22D3EE;
+  --flex-text: #FFFFFF;
+  --flex-muted: #A9A8B0;
+  --flex-border: rgba(255, 255, 255, 0.1);
+  --flex-separator: rgba(255, 255, 255, 0.14);
+
+  /* Liquid Glass (functional layer only: tab bar, toolbar, sidebar, photo overlays) */
+  --flex-glass-bg: rgba(34, 33, 38, 0.62);
+  --flex-glass-border: rgba(255, 255, 255, 0.14);
+  --flex-glass-highlight: rgba(255, 255, 255, 0.18);
+
+  /* Apple motion curves */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-base: 0.35s;
+  --dur-fast: 0.15s;
 }
 
-[data-theme='light'] {
-  color-scheme: light;
-  --ng-bg: #f3f6f1;
-  --ng-surface: #ffffff;
-  --ng-surface-2: #e7ede4;
-  --ng-border: rgba(15, 23, 42, 0.12);
-  --ng-text: #0f172a;
-  --ng-text-muted: #475569;
-  --ng-accent: #d7f54a;
-  --ng-accent-ink: #0a0f14;
-}
-
-* {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 100%;
 }
 
 html,
 body {
-  background-color: #0e131a;
-  color: #ffffff;
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--flex-bg);
+  color: var(--flex-text);
+  font-family: var(--font-lato), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overscroll-behavior-y: contain;
   overflow-x: clip;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.font-display {
-  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-nunito-sans), var(--font-lato), sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Safe area helpers for installed iOS / Android PWAs */
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -70,86 +75,102 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Vivid midnight-slate studio canvas with dual electric-volt & mint-teal lighting */
-[data-theme='dark'].studio-canvas,
-.studio-canvas {
-  background-color: var(--ng-bg);
-  background-image:
-    radial-gradient(ellipse 68% 48% at 12% 0%, rgba(214, 255, 39, 0.18), transparent 58%),
-    radial-gradient(ellipse 65% 48% at 90% 8%, rgba(0, 229, 163, 0.16), transparent 58%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(56, 189, 248, 0.10), transparent 60%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+/* Visible keyboard focus ring (3px outline, 2px offset) */
+:focus-visible {
+  outline: 3px solid var(--flex-blue);
+  outline-offset: 2px;
 }
 
-[data-theme='light'].studio-canvas {
-  background-color: var(--ng-bg);
-  background-image:
-    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(214, 255, 39, 0.35), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 88% 5%, rgba(0, 229, 163, 0.18), transparent 60%);
+:where(:focus-visible) {
+  border-radius: 8px;
 }
 
-/* Distinct elevated slate card surface */
-.surface-card {
-  background: linear-gradient(165deg, rgba(30, 41, 56, 0.94) 0%, rgba(20, 28, 38, 0.98) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+/* Studio glow canvas */
+.flex-studio-glow {
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(211, 166, 247, 0.15), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 90% 10%, rgba(230, 25, 127, 0.13), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 55% 100%, rgba(34, 211, 238, 0.09), transparent 62%),
+    var(--flex-bg);
+}
+
+/* Content layer card: opaque raised surface, never glass (liquid-glass.md) */
+.flex-card {
+  background-color: var(--flex-surface);
+  border: 0.5px solid var(--flex-border);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Liquid Glass: functional floating layer (tab bar, toolbar, sidebar) */
+.flex-liquid-glass {
+  background: var(--flex-glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid var(--flex-glass-border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 22px 46px -18px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 var(--flex-glass-highlight),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
 }
 
-.surface-card-interactive {
-  background: linear-gradient(165deg, rgba(30, 41, 56, 0.94) 0%, rgba(20, 28, 38, 0.98) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 20px 42px -18px rgba(0, 0, 0, 0.6);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+/* Clear Liquid Glass: only for controls floating over rich studio photography */
+.flex-liquid-glass-clear {
+  background: rgba(18, 17, 20, 0.48);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-.surface-card-interactive:hover {
-  border-color: rgba(214, 255, 39, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(214, 255, 39, 0.25),
-    0 22px 48px -16px rgba(214, 255, 39, 0.18);
+/* Apple Grouped Inset List */
+.flex-grouped-list {
+  background-color: var(--flex-surface);
+  border: 0.5px solid var(--flex-border);
+  border-radius: 22px;
+  overflow: hidden;
 }
 
-.surface-card-interactive:active {
-  transform: scale(0.988);
+.flex-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  width: 100%;
+  text-align: left;
 }
 
-/* Vibrant lime CTA glow */
-.lime-glow {
-  box-shadow:
-    0 0 44px rgba(215, 245, 74, 0.45),
-    0 12px 28px -8px rgba(215, 245, 74, 0.48),
-    inset 0 1px 2px rgba(255, 255, 255, 0.65);
+.flex-list-row:focus-visible {
+  outline-offset: -3px;
 }
 
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.96);
-    opacity: 0.65;
-  }
-  70% {
-    transform: scale(1.16);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.16);
-    opacity: 0;
-  }
+.flex-list-row + .flex-list-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 0.5px;
+  background: var(--flex-separator);
 }
 
-.animate-pulse-ring {
-  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+/* Expand touch target invisibly to 44x44 minimum */
+.flex-hit-expand {
+  position: relative;
 }
 
-@keyframes viewEnter {
+.flex-hit-expand::before {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+@keyframes flexFadeSlide {
   from {
-    opacity: 0.85;
-    transform: translateY(4px);
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -157,305 +178,39 @@ body {
   }
 }
 
-.animate-view-enter {
-  animation: viewEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-flex-enter {
+  animation: flexFadeSlide 0.35s var(--ease-apple) both;
 }
 
-/* Minimalistic Premium Dumbbell Loader animations (60fps transform/opacity) */
-@keyframes ngFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes ngScaleFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.86);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes ngRiseIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ngRingSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes ngRingSpinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes ngGlowPulse {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-}
-
-/* Realistic lift: steady rise, brief isometric hold at top, weighted lower + small bounce */
-@keyframes ngDumbbellLift {
-  0% {
-    transform: translateY(8px);
-  }
-  42% {
-    transform: translateY(-13px);
-  }
-  58% {
-    transform: translateY(-13px);
-  }
-  84% {
-    transform: translateY(8px);
-  }
-  92% {
-    transform: translateY(4px);
-  }
-  100% {
-    transform: translateY(8px);
-  }
-}
-
-/* Subtle natural micro-tremor on heavy plates near the peak hold */
-@keyframes ngPlateMicroShake {
-  0%,
-  40%,
-  62%,
-  100% {
-    transform: translateX(0);
-  }
-  45% {
-    transform: translateX(0.6px);
-  }
-  49% {
-    transform: translateX(-0.6px);
-  }
-  53% {
-    transform: translateX(0.45px);
-  }
-  57% {
-    transform: translateX(-0.35px);
-  }
-}
-
-@keyframes ngFloorShadow {
-  0%,
-  100% {
-    transform: scaleX(1) scaleY(1);
-    opacity: 0.72;
-  }
-  42%,
-  58% {
-    transform: scaleX(0.72) scaleY(0.8);
-    opacity: 0.34;
-  }
-  84% {
-    transform: scaleX(1.04) scaleY(1);
-    opacity: 0.78;
-  }
-}
-
-@keyframes ngMetalReflect {
-  0% {
-    transform: translateX(-110px) skewX(-22deg);
-    opacity: 0;
-  }
-  18% {
-    opacity: 0.55;
-  }
-  48%,
-  100% {
-    transform: translateX(140px) skewX(-22deg);
-    opacity: 0;
-  }
-}
-
-@keyframes ngBarShimmer {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-}
-
-@keyframes ngSparkDrift {
-  0% {
-    transform: translateY(12px) scale(0.6);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-48px) scale(1);
-    opacity: 0;
-  }
-}
-
-@keyframes ngSuccessWave {
-  0% {
-    transform: scale(0.88);
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(1.52);
-    opacity: 0;
-  }
-}
-
-@keyframes ngDumbbellLock {
-  from {
-    transform: translateY(4px) scale(1);
-  }
-  to {
-    transform: translateY(-6px) scale(1.04);
-  }
-}
-
-.ng-loader-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 18%, transparent 72%);
-  mask-image: radial-gradient(circle at 50% 44%, #000 18%, transparent 72%);
-}
-
-.ng-enter-ring {
-  opacity: 0;
-  animation: ngFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-}
-
-.ng-enter-dumbbell {
-  opacity: 0;
-  animation: ngScaleFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
-}
-
-.ng-enter-name {
-  opacity: 0;
-  animation: ngRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
-}
-
-.ng-enter-meter {
-  opacity: 0;
-  animation: ngRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
-}
-
-.ng-ring-spin {
-  transform-origin: 120px 120px;
-  animation: ngRingSpin 28s linear infinite;
-}
-
-.ng-ring-spin-rev {
-  transform-origin: 120px 120px;
-  animation: ngRingSpinReverse 42s linear infinite;
-}
-
-.ng-glow-pulse {
-  animation: ngGlowPulse 3.2s ease-in-out infinite;
-}
-
-.ng-dumbbell-lift {
-  animation: ngDumbbellLift 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.4s infinite;
-  will-change: transform;
-}
-
-.ng-dumbbell-done {
-  animation: ngDumbbellLock 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.ng-plates-shake {
-  transform-origin: 110px 55px;
-  animation: ngPlateMicroShake 2.8s linear 0.4s infinite;
-}
-
-.ng-floor-shadow {
-  animation: ngFloorShadow 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.4s infinite;
-  will-change: transform, opacity;
-}
-
-.ng-metal-reflect {
-  animation: ngMetalReflect 2.8s ease-in-out 0.4s infinite;
-  will-change: transform, opacity;
-}
-
-.ng-bar-shimmer {
-  animation: ngBarShimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform;
-}
-
-.ng-spark-drift {
-  animation: ngSparkDrift 3.6s ease-out infinite;
-  will-change: transform, opacity;
-}
-
-.ng-success-wave {
-  animation: ngSuccessWave 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
+/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-pulse-ring,
-  .animate-view-enter,
-  .ng-ring-spin,
-  .ng-ring-spin-rev,
-  .ng-glow-pulse,
-  .ng-dumbbell-lift,
-  .ng-plates-shake,
-  .ng-floor-shadow,
-  .ng-metal-reflect,
-  .ng-bar-shimmer,
-  .ng-spark-drift {
-    animation: none !important;
-  }
-  .ng-enter-ring,
-  .ng-enter-dumbbell,
-  .ng-enter-name,
-  .ng-enter-meter {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-  .ng-spark-drift {
-    display: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-.cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 64px;
+/* Accessibility: Reduced Transparency (opaque fallback for Liquid Glass) */
+@media (prefers-reduced-transparency: reduce) {
+  .flex-liquid-glass,
+  .flex-liquid-glass-clear {
+    background: var(--flex-surface-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Accessibility: Increased Contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --flex-muted: #D5D4DD;
+    --flex-border: rgba(255, 255, 255, 0.28);
+    --flex-separator: rgba(255, 255, 255, 0.42);
+  }
 }
 
 ::-webkit-scrollbar {
@@ -468,10 +223,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(169, 168, 176, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(214, 255, 39, 0.55);
+  background: rgba(53, 107, 240, 0.7);
 }

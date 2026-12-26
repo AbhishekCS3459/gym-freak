@@ -1,9 +1,12 @@
-const CACHE_VERSION = 'ng-gomia-v5';
+const CACHE_VERSION = 'flex-fitness-v1';
 const APP_SHELL_URLS = [
   '/',
-  '/app',
+  '/onboarding',
   '/login',
-  '/manager',
+  '/home',
+  '/workouts',
+  '/activity',
+  '/programs',
   '/manifest.webmanifest',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
@@ -11,7 +14,6 @@ const APP_SHELL_URLS = [
   '/apple-touch-icon.png',
   '/favicon.svg',
 ];
-
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -79,12 +81,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets, Next chunks, icons, and gym images: Cache-first + background refresh
+  // Static assets, Next chunks, icons, and studio images
   const isStaticAsset =
     url.pathname.startsWith('/_next/static/') ||
     url.pathname.startsWith('/images/') ||
     url.pathname.endsWith('.png') ||
     url.pathname.endsWith('.svg') ||
+    url.pathname.endsWith('.jpg') ||
     url.pathname.endsWith('.webmanifest');
 
   if (isStaticAsset) {
